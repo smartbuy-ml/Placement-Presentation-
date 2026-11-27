@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrepReady — All-Round Student Placement Q&amp;A</title>
+  <meta
+    name="description"
+    content="PrepReady is an all-round student placement preparation hub featuring Q&amp;A, solutions, code snippets, and timed mock quizzes for Aptitude, DSA, CS Core, Group Discussion, and HR rounds."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="PrepReady Home">
+        <span class="brand-logo" aria-hidden="true">PR</span>
+        <span class="brand-text">
+          <span class="brand-name">PrepReady</span>
+          <span class="brand-tag">Placement Q&amp;A</span>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+        <button class="nav-tab active" data-view="qa" role="tab" aria-selected="true">
+          Q&amp;A Bank
+        </button>
+        <button class="nav-tab" data-view="quiz" role="tab" aria-selected="false">
+          Mock Quiz
+        </button>
+        <button class="nav-tab" data-view="readiness" role="tab" aria-selected="false">
+          Readiness &amp; Cheat Sheet
+        </button>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          type="button"
+          title="Toggle light/dark theme"
+          aria-label="Toggle light or dark theme"
+        >
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- Hero Summary Strip -->
+    <section class="hero-card">
+      <div class="hero-copy">
+        <span class="eyebrow">All-Round Campus Placement Prep</span>
+        <h1>Every placement round, one structured Q&amp;A hub.</h1>
+        <p>
+          Practice Aptitude, DSA &amp; Coding, CS Fundamentals, Group Discussions, and HR
+          Behavioral questions with crisp explanations, complexity analysis, and timed mock tests.
+        </p>
+      </div>
+
+      <div class="hero-stats" aria-label="Preparation statistics">
+        <div class="stat-box">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Total Q&amp;As</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value stat-emerald" id="statMastered">0</span>
+          <span class="stat-label">Mastered</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value stat-amber" id="statBookmarked">0</span>
+          <span class="stat-label">Bookmarked</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-value stat-indigo" id="statBestQuiz">—</span>
+          <span class="stat-label">Best Mock Score</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: Q&A BANK -->
+    <section id="view-qa" class="view-section active">
+      <!-- Round Overview Cards -->
+      <div class="round-cards" id="roundCards" aria-label="Filter by placement round"></div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar-card">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search questions, concepts, SQL, DP, STAR, deadlock... (Press /)"
+              aria-label="Search placement questions and answers"
+            />
+          </div>
+          <select id="subtopicSelect" class="select-control" aria-label="Filter by subtopic">
+            <option value="all">All Subtopics</option>
+          </select>
+          <button id="clearFiltersBtn" class="btn btn-ghost" type="button">Reset Filters</button>
+        </div>
+
+        <div class="filter-row">
+          <div class="pill-group" id="difficultyPills" role="group" aria-label="Difficulty filter">
+            <button class="pill active" data-difficulty="all" type="button">All Levels</button>
+            <button class="pill" data-difficulty="Easy" type="button">Easy</button>
+            <button class="pill" data-difficulty="Medium" type="button">Medium</button>
+            <button class="pill" data-difficulty="Hard" type="button">Hard</button>
+          </div>
+
+          <div class="toggle-group">
+            <label class="chip-toggle">
+              <input type="checkbox" id="filterBookmarked" />
+              <span>★ Bookmarked</span>
+            </label>
+            <label class="chip-toggle">
+              <input type="checkbox" id="filterUnmastered" />
+              <span>Unmastered Only</span>
+            </label>
+            <button id="toggleAllAnswersBtn" class="btn btn-secondary btn-sm" type="button">
+              Expand All
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p id="resultsCount" class="results-count"></p>
+        <p class="hint-text">Tip: Try answering in your head before revealing the solution.</p>
+      </div>
+
+      <!-- Q&A List -->
+      <div id="qaList" class="qa-list"></div>
+    </section>
+
+    <!-- VIEW 2: MOCK QUIZ -->
+    <section id="view-quiz" class="view-section" hidden>
+      <div id="quizSetupCard" class="quiz-card">
+        <div class="section-head">
+          <h2>Timed Placement Mock Quiz</h2>
+          <p>
+            Simulate online assessment (OA) and technical screening rounds with instant
+            explanations.
+          </p>
+        </div>
+
+        <div class="quiz-options-grid">
+          <div class="form-field">
+            <label for="quizRoundSelect">Select Round</label>
+            <select id="quizRoundSelect" class="select-control">
+              <option value="all">All Rounds Mix (Recommended)</option>
+              <option value="aptitude">Aptitude &amp; Reasoning</option>
+              <option value="dsa">DSA &amp; Coding</option>
+              <option value="cs-core">CS Fundamentals</option>
+              <option value="gd">GD &amp; Case Study</option>
+              <option value="hr">HR &amp; Behavioral</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="quizCountSelect">Number of Questions</label>
+            <select id="quizCountSelect" class="select-control">
+              <option value="5">5 Questions (Quick Sprint)</option>
+              <option value="10" selected>10 Questions (Standard OA)</option>
+              <option value="15">15 Questions (Full Mix)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="quizTimerToggle">Timer Mode</label>
+            <select id="quizTimerToggle" class="select-control">
+              <option value="timed" selected>Timed (60s per question)</option>
+              <option value="untimed">Practice Mode (No timer)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="startQuizBtn" class="btn btn-primary" type="button">Start Mock Quiz</button>
+      </div>
+
+      <div id="quizActiveCard" class="quiz-card" hidden>
+        <div class="quiz-top-bar">
+          <span id="quizProgressLabel" class="badge badge-indigo">Question 1 of 10</span>
+          <span id="quizRoundLabel" class="badge">Aptitude</span>
+          <span id="quizTimerBadge" class="timer-badge">01:00</span>
+        </div>
+
+        <div class="progress-track">
+          <div id="quizProgressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <h3 id="quizQuestionText" class="quiz-question"></h3>
+        <div id="quizOptionsList" class="quiz-options"></div>
+
+        <div id="quizExplanationBox" class="quiz-explanation" hidden>
+          <strong id="quizFeedbackTitle"></strong>
+          <p id="quizFeedbackText"></p>
+        </div>
+
+        <div class="quiz-footer">
+          <button id="quitQuizBtn" class="btn btn-ghost" type="button">Quit Quiz</button>
+          <button id="nextQuestionBtn" class="btn btn-primary" type="button" disabled>
+            Next Question
+          </button>
+        </div>
+      </div>
+
+      <div id="quizResultCard" class="quiz-card" hidden>
+        <div class="result-summary">
+          <span class="eyebrow">Mock Quiz Completed</span>
+          <h2 id="quizScoreHeadline">You scored 0 / 0</h2>
+          <p id="quizScoreSubtext"></p>
+        </div>
+
+        <div id="quizReviewList" class="quiz-review-list"></div>
+
+        <div class="quiz-footer">
+          <button id="retakeQuizBtn" class="btn btn-primary" type="button">Take Another Quiz</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: READINESS & CHEAT SHEET -->
+    <section id="view-readiness" class="view-section" hidden>
+      <div class="readiness-grid">
+        <div class="panel-card">
+          <div class="section-head-row">
+            <div>
+              <h2>Round-Wise Readiness</h2>
+              <p>Mark questions as Mastered in the Q&amp;A Bank to track your placement readiness.</p>
+            </div>
+            <button id="resetProgressBtn" class="btn btn-ghost btn-sm" type="button">
+              Reset Progress
+            </button>
+          </div>
+          <div id="readinessBars" class="readiness-bars"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="section-head">
+            <h2>Last-Minute Placement Cheat Sheet</h2>
+            <p>High-yield formulas, patterns, and interview frameworks for final revision.</p>
+          </div>
+
+          <div class="cheat-grid">
+            <div class="cheat-block">
+              <h3>DSA Complexity Quick Check</h3>
+              <ul>
+                <li><strong>Binary Search:</strong> O(log n) time, O(1) space</li>
+                <li><strong>Merge Sort:</strong> O(n log n) worst-case, O(n) space, stable</li>
+                <li><strong>Quick Sort:</strong> O(n log n) avg, O(n²) worst, O(log n) stack</li>
+                <li><strong>BFS / DFS:</strong> O(V + E) time, O(V) space</li>
+                <li><strong>Dijkstra (Min-Heap):</strong> O((V + E) log V)</li>
+              </ul>
+            </div>
+
+            <div class="cheat-block">
+              <h3>CS Core Rapid Recall</h3>
+              <ul>
+                <li><strong>ACID:</strong> Atomicity, Consistency, Isolation, Durability</li>
+                <li><strong>Deadlock Coffman Conditions:</strong> Mutual Exclusion, Hold &amp; Wait, No Preemption, Circular Wait</li>
+                <li><strong>TCP vs UDP:</strong> Connection-oriented &amp; reliable vs connectionless &amp; low-latency</li>
+                <li><strong>OOP Pillars:</strong> Encapsulation, Abstraction, Inheritance, Polymorphism</li>
+              </ul>
+            </div>
+
+            <div class="cheat-block">
+              <h3>GD Structuring (PREP + PESTLE)</h3>
+              <ul>
+                <li><strong>PREP:</strong> Point → Reason → Example → Point (for 45-sec entries)</li>
+                <li><strong>PESTLE:</strong> Political, Economic, Social, Tech, Legal, Environmental</li>
+                <li><strong>Rule of Thumb:</strong> Speak 2–3 crisp times, acknowledge peers by name, never interrupt aggressively.</li>
+              </ul>
+            </div>
+
+            <div class="cheat-block">
+              <h3>HR Behavioral (STAR Formula)</h3>
+              <ul>
+                <li><strong>S — Situation:</strong> Context in 1–2 sentences</li>
+                <li><strong>T — Task:</strong> Your exact responsibility</li>
+                <li><strong>A — Action:</strong> Steps <em>you</em> took (60% of answer)</li>
+                <li><strong>R — Result:</strong> Measurable outcome &amp; learning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>PrepReady</strong> — Student Placement Preparation Hub</span>
+      <span>Progress and bookmarks are saved locally in your browser.</span>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
